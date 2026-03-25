@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روتين المرساة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#fafaf8;--bg2:#f0eee8;--paper:#ffffff;
+  --teal:#0b7b6e;--teal-l:rgba(11,123,110,.12);--teal-m:rgba(11,123,110,.28);
+  --pink:#7b1040;--pink-l:rgba(123,16,64,.1);--pink-m:rgba(123,16,64,.25);
+  --blue:#1a2566;--blue-l:rgba(26,37,102,.1);--blue-m:rgba(26,37,102,.25);
+  --warm:#c47820;--warm-l:rgba(196,120,32,.1);--warm-m:rgba(196,120,32,.2);
+  --border:#d8d4e8;--ink:#7b1040;--ink2:#1a2566;--ink3:#8a88a8;
+  --r:16px;--rL:24px;
+}
+html,body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+html::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 45% at 5% 5%,rgba(11,123,110,.12) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 40% at 95% 95%,rgba(123,16,64,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 35% at 88% 8%,rgba(26,37,102,.1) 0%,transparent 50%),
+    radial-gradient(ellipse 45% 40% at 10% 88%,rgba(196,120,32,.1) 0%,transparent 50%);}
+.screen{display:none;flex-direction:column;min-height:100vh;padding:28px 18px 72px;position:relative;z-index:1}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .5s ease forwards}
+h1{font-family:'Cairo',sans-serif;font-size:2.6rem;font-weight:900;line-height:1.2;color:var(--pink)}
+h2{font-family:'Cairo',sans-serif;font-size:1.9rem;font-weight:800;line-height:1.25;color:var(--pink)}
+h3{font-size:1.3rem;font-weight:700;color:var(--pink)}
+p{font-size:1.12rem;line-height:1.9;color:var(--blue)}
+.small{font-size:.95rem;color:var(--blue)}
+.caption{font-size:.85rem;font-weight:700;color:var(--pink);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.card{background:var(--paper);border-radius:var(--rL);padding:22px;border:1px solid var(--border);box-shadow:0 3px 18px rgba(30,26,16,.08)}
+.card-teal{border-color:var(--teal-m);background:rgba(11,123,110,.07)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;transition:transform .13s,box-shadow .18s;width:100%}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 4px 20px rgba(11,123,110,.3)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 4px 20px rgba(123,16,64,.28)}
+.btn-navy{background:var(--blue);color:#fff;box-shadow:0 4px 20px rgba(26,37,102,.28)}
+.btn-ghost{background:#f4f2fa;color:var(--blue);border:1.5px solid var(--border)}
+.btn-sm{padding:13px 22px;font-size:1rem;width:auto}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.back{background:none;border:none;color:var(--blue);font-family:'Cairo',sans-serif;font-size:1.02rem;cursor:pointer;padding:4px 0;margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.slot{background:var(--paper);border:2px dashed var(--border);border-radius:var(--rL);padding:20px;margin-bottom:14px;cursor:pointer;transition:all .2s}
+.slot.filled{border-style:solid}
+.slot.filled.s-teal{border-color:var(--teal);background:rgba(11,123,110,.07)}
+.slot.filled.s-pink{border-color:var(--pink);background:rgba(123,16,64,.05)}
+.slot.filled.s-blue{border-color:var(--blue);background:rgba(26,37,102,.05)}
+.slot-head{display:flex;align-items:center;gap:14px}
+.slot-ico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.slot-info h3{font-size:1.1rem;margin-bottom:3px}
+.slot-info .small{font-size:.9rem}
+.slot-time{font-size:.85rem;font-weight:700;margin-top:8px;padding:6px 14px;border-radius:50px;display:inline-block;background:#eeeaf8;color:var(--ink2)}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.opt{background:#fafafa;border:1.5px solid var(--border);border-radius:var(--rL);padding:16px 12px;cursor:pointer;text-align:center;transition:all .2s}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-width:2.5px}
+.opt .o-ico{font-size:2rem;margin-bottom:8px;line-height:1}
+.opt .o-name{font-size:.98rem;font-weight:700;color:var(--pink);line-height:1.35}
+.opt .o-desc{font-size:.8rem;color:var(--blue);margin-top:4px;line-height:1.4}
+.time-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.time-chip{padding:10px 16px;border-radius:50px;border:1.5px solid var(--border);background:var(--paper);font-family:'Cairo',sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;color:var(--blue);transition:all .15s}
+.time-chip.sel{color:#fff;border-width:2px}
+.prog-bar{height:6px;border-radius:3px;background:var(--border);margin-bottom:24px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--teal));transition:width .5s ease}
+.weekly-card{background:linear-gradient(145deg,var(--teal) 0%,#1a4030 100%);border-radius:var(--rL);padding:28px 22px;color:#fff;box-shadow:0 8px 36px rgba(26,37,102,.35);position:relative;overflow:hidden}
+.weekly-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(255,255,255,.08) 0%,transparent 60%)}
+.weekly-card>*{position:relative;z-index:1}
+.anchor-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.anchor-pill .ap-ico{font-size:1.6rem;flex-shrink:0}
+.anchor-pill .ap-name{font-size:1.08rem;font-weight:700;color:#fff;line-height:1.2}
+.anchor-pill .ap-time{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:2px}
+.anchor-pill .ap-check{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.3);margin-right:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.88rem;cursor:pointer;transition:all .2s}
+.anchor-pill .ap-check.done{background:rgba(255,255,255,.9);color:var(--teal);border-color:transparent}
+.day-header{background:var(--paper);border-radius:var(--rL);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border:1px solid var(--border)}
+.day-header .day-name{font-family:'Cairo',sans-serif;font-size:1.5rem;font-weight:800;color:var(--pink)}
+.day-header .day-date{font-size:.93rem;color:var(--ink3)}
+.streak{display:inline-flex;align-items:center;gap:6px;background:var(--pink-l);border:1px solid var(--pink-m);border-radius:50px;padding:6px 14px;font-size:.93rem;font-weight:700;color:var(--pink)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s cubic-bezier(.34,1.56,.64,1) forwards}
+input[type=text]{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:50px;color:var(--ink);font-family:'Cairo',sans-serif;font-size:1.02rem;padding:13px 18px;transition:border-color .2s}
+input[type=text]:focus{outline:none;border-color:var(--teal)}
+</style>
+</head>
+<body>
+
+<!-- الرئيسية -->
+<div id="home" class="screen active">
+  <div class="caption fade">روتين المرساة</div>
+  <h1 class="fade" style="margin-bottom:10px">حين يتزعزع كل شيء — <span style="color:var(--teal)">الروتين يثبّت.</span></h1>
+  <p class="fade" style="margin-bottom:6px;font-size:1.12rem">في الطوارئ، من أول ما يتأثر هو الروتين. ومن أقوى ما يمكننا فعله — بناؤه من جديد، خطوة خطوة.</p>
+  <div class="card card-teal fade" style="margin:20px 0 28px;padding:18px">
+    <div style="font-size:.85rem;font-weight:700;color:var(--teal);margin-bottom:8px">ما يقوله البحث</div>
+    <p style="font-size:1.02rem;line-height:1.85">لكبار السن، <strong>روتين يومي منتظم</strong> يحمي من القلق والوحدة والشعور بغياب السيطرة — أكثر من أي أداة أخرى في الطوارئ.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+    <button class="btn btn-teal fade" onclick="goTo('build')">🏗️ ابنِ/ي روتين مرساتك</button>
+    <button class="btn btn-ghost fade" onclick="goTo('daily')" id="daily-btn" style="display:none">☀️ روتيني اليوم</button>
+  </div>
+  <div class="card fade" style="padding:16px;text-align:center">
+    <p style="font-size:1rem;line-height:1.75;color:var(--blue)">"المرساة لا توقف البحر —<br>بل تمنع القارب من الانجراف."</p>
+  </div>
+</div>
+
+<!-- البناء -->
+<div id="build" class="screen">
+  <button class="back" onclick="goTo('home')">رجوع &#8594;</button>
+  <div class="prog-bar"><div class="prog-fill" id="build-prog" style="width:0%"></div></div>
+  <div id="build-body"></div>
+</div>
+
+<!-- اليومي -->
+<div id="daily" class="screen">
+  <button class="back" onclick="goTo('home')">رجوع &#8594;</button>
+  <div id="daily-body"></div>
+</div>
+
+<!-- التعديل -->
+<div id="edit" class="screen">
+  <button class="back" onclick="cancelEdit()">رجوع &#8594;</button>
+  <div id="edit-body"></div>
+</div>
+
+<script>
+var ANCHOR_OPTIONS=[
+  {id:'coffee', ico:'&#9749;',  name:'وقت قهوة/شاي',     desc:'كوب دافئ، هدوء، طقوس',              color:'s-teal', c:'var(--teal)'},
+  {id:'call',   ico:'&#128222;',name:'مكالمة صباحية',     desc:'مع ابن/ابنة، صديق/ة، جار/ة',         color:'s-pink',  c:'var(--pink)'},
+  {id:'walk',   ico:'&#127950;',name:'الخروج من البيت',   desc:'حتى لو قصيرة — خمس دقائق',           color:'s-teal',  c:'var(--teal)'},
+  {id:'news',   ico:'&#128033;',name:'أخبار — وقت محدود', desc:'أقصاه ٢٠ دقيقة، ليس قبل النوم',      color:'s-blue',  c:'var(--blue)'},
+  {id:'prayer', ico:'&#127774;',name:'صلاة / راحة',       desc:'دقائق صمت مقصود',                     color:'s-teal',  c:'var(--teal)'},
+  {id:'move',   ico:'&#129464;',name:'حركة / تمدد',       desc:'جسم يتحرك — عقل يرتاح',              color:'s-teal',  c:'var(--teal)'},
+  {id:'read',   ico:'&#128218;',name:'قراءة / كلمات متقاطعة', desc:'انشغال لا يشمل الأخبار',           color:'s-blue',  c:'var(--blue)'},
+  {id:'cook',   ico:'&#127859;',name:'طبخ / خبز',         desc:'إبداع له طعم',                        color:'s-pink',  c:'var(--pink)'},
+  {id:'music',  ico:'&#127925;',name:'موسيقى',             desc:'أغنية واحدة تُعيد',                  color:'s-teal',  c:'var(--teal)'},
+  {id:'custom', ico:'&#10024;', name:'شيء آخر',            desc:'شيء يهمك بشكل خاص',                  color:'s-teal',  c:'var(--teal)'}
+];
+var TIME_SLOTS=[
+  {id:'early', label:'٠٥:٠٠-٠٧:٠٠', name:'الفجر'},
+  {id:'morn',  label:'٠٧:٠٠-٠٩:٠٠', name:'الصباح'},
+  {id:'late',  label:'٠٩:٠٠-١١:٠٠', name:'الضحى'},
+  {id:'noon',  label:'١١:٠٠-١٣:٠٠', name:'الظهر'},
+  {id:'after', label:'١٣:٠٠-١٦:٠٠', name:'العصر'},
+  {id:'eve',   label:'١٦:٠٠-١٩:٠٠', name:'المساء'},
+  {id:'night', label:'١٩:٠٠-٢١:٠٠', name:'الليل'}
+];
+var DAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var anchors=[], buildStep=0, editingIdx=-1, pickedOpt=null, pickedTime=null, customText='', streak=0, todayDone={};
+
+try{var saved=localStorage.getItem('itc-ar-anchors');if(saved)anchors=JSON.parse(saved);
+    var sStr=localStorage.getItem('itc-ar-streak');if(sStr)streak=parseInt(sStr)||0;
+    var sDone=localStorage.getItem('itc-ar-done-'+today());if(sDone)todayDone=JSON.parse(sDone);}catch(e){}
+
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function save(){try{localStorage.setItem('itc-ar-anchors',JSON.stringify(anchors));}catch(e){}}
+function saveDone(){try{localStorage.setItem('itc-ar-done-'+today(),JSON.stringify(todayDone));}catch(e){}}
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollTop=0;
+  if(id==='build')initBuild();
+  if(id==='daily')renderDaily();
+  if(id==='home')if(anchors.length>0)document.getElementById('daily-btn').style.display='flex';
+}
+function initBuild(){buildStep=0;pickedOpt=null;pickedTime=null;customText='';updateProg();renderBuildStep();}
+function updateProg(){var pct=Math.round((buildStep/4)*100);var el=document.getElementById('build-prog');if(el)el.style.width=pct+'%';}
+function renderBuildStep(){
+  var body=document.getElementById('build-body');updateProg();
+  if(buildStep===0){
+    body.innerHTML='<div class="fade">'
+      +'<div class="caption">ما هي المرساة؟</div>'
+      +'<h2 style="margin-bottom:14px;line-height:1.35">المرساة فعل صغير،<br>في وقت محدد،<br>كل يوم.</h2>'
+      +'<div class="card" style="margin-bottom:16px">'
+      +'<p style="font-size:1.08rem;line-height:1.9;margin-bottom:12px">لا يلزم أن "تشعر" كروتين. يكفي أن يكون <strong>ثابتاً</strong>. دماغنا يحتاج نقاط زمنية يمكنه الاعتماد عليها — حتى حين يكون كل شيء حوله غير مستقر.</p>'
+      +'<p style="font-size:1.08rem;line-height:1.9">سنبني معاً <strong>٣ إلى ٤ مراسٍ</strong> موزعة على مدار اليوم.</p>'
+      +'</div>'
+      +'<div class="card" style="border-color:var(--blue-m);background:rgba(26,37,102,.05);border-radius:var(--rL);padding:16px;margin-bottom:24px">'
+      +'<div style="font-size:.85rem;font-weight:700;color:var(--teal);margin-bottom:6px">مراسٍ تعمل في الطوارئ</div>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:6px">'
+      +['قهوة صباحية','مكالمة مسائية مع الأبناء','خروج قصير للهواء','صلاة / راحة هادئة'].map(function(t){
+          return '<span style="background:var(--bg2);padding:6px 12px;border-radius:50px;font-size:.9rem;color:var(--blue);font-weight:700">'+t+'</span>';
+        }).join('')+'</div></div>'
+      +'<button class="btn btn-teal" onclick="buildStep=1;renderBuildStep()">نبدأ البناء &#8592;</button></div>';return;
+  }
+  if(buildStep===1){
+    var num=anchors.length+1;
+    var optHtml=ANCHOR_OPTIONS.map(function(o,i){
+      var isSel=pickedOpt&&pickedOpt.id===o.id;
+      return '<div class="opt'+(isSel?' sel" style="border-color:'+o.c+'"':'\"')+'" onclick="pickOpt('+i+')">'
+        +'<div class="o-ico">'+o.ico+'</div><div class="o-name">'+o.name+'</div><div class="o-desc">'+o.desc+'</div></div>';
+    }).join('');
+    body.innerHTML='<div class="fade">'
+      +'<div class="caption">مرساة '+num+' من ٣-٤</div>'
+      +'<h2 style="margin-bottom:6px;line-height:1.35">أي فعل<br>تختار/ين؟</h2>'
+      +'<p style="margin-bottom:14px;font-size:1.02rem">اختر/ي فعلاً تحبه/تحبينه — حتى لو الآن صعب القيام به.</p>'
+      +'<div class="opt-grid">'+optHtml+'</div>'
+      +(pickedOpt&&pickedOpt.id==='custom'?'<div style="margin-top:8px"><input type="text" id="custom-input" placeholder="اكتب/ي هنا..." value="'+customText+'" oninput="customText=this.value"/></div>':'')
+      +'<div id="opt-next" style="display:'+(pickedOpt?'block':'none')+';margin-top:16px">'
+      +'<button class="btn btn-teal" onclick="buildStep=2;renderBuildStep()">التالي &#8592;</button></div></div>';return;
+  }
+  if(buildStep===2){
+    var chipHtml=TIME_SLOTS.map(function(ts){
+      var isSel=pickedTime===ts.id;
+      return '<div class="time-chip'+(isSel?' sel" style="background:var(--teal);border-color:var(--teal);color:#fff"':'\"')+'" onclick="pickTime(\''+ts.id+'\')">'
+        +ts.name+'<br><span style="font-weight:400;opacity:.7">'+ts.label+'</span></div>';
+    }).join('');
+    body.innerHTML='<div class="fade">'
+      +'<div class="caption">متى؟</div>'
+      +'<h2 style="margin-bottom:6px">في أي وقت<br>تريد/ين تحديدها؟</h2>'
+      +'<p style="margin-bottom:16px;font-size:1.02rem">اختر/ي وقتاً واقعياً — لا مثالياً. وقتاً يمكن الالتزام به حتى في يوم صعب.</p>'
+      +'<div class="time-row">'+chipHtml+'</div>'
+      +'<div id="time-next" style="display:'+(pickedTime?'block':'none')+';margin-top:16px">'
+      +'<button class="btn btn-teal" onclick="saveAnchor()">احفظ/ي هذه المرساة &#8592;</button></div></div>';return;
+  }
+  if(buildStep===3){
+    var slotHtml=anchors.map(function(a,i){
+      return '<div class="slot filled '+a.color+'" onclick="startEdit('+i+')">'
+        +'<div class="slot-head">'
+        +'<div class="slot-ico" style="background:rgba(0,0,0,.06)">'+a.ico+'</div>'
+        +'<div class="slot-info"><h3>'+a.name+'</h3><span class="small">'+a.timeLabel+'</span></div>'
+        +'</div></div>';
+    }).join('');
+    var canAdd=anchors.length<4;
+    body.innerHTML='<div class="fade">'
+      +'<div class="caption">مرساتك</div>'
+      +'<h2 style="margin-bottom:16px">أحسنت.<br>'+getEnc(anchors.length)+'</h2>'
+      +slotHtml
+      +(canAdd?'<button class="btn btn-ghost" style="margin-bottom:12px" onclick="addAnother()">+ أضف/ي مرساة أخرى</button>':'')
+      +'<button class="btn btn-teal" onclick="finishBuild()">أنا مستعد/ة — لروتين اليوم &#8592;</button></div>';
+  }
+}
+function getEnc(n){if(n===1)return 'مرساة واحدة — هذه بداية.';if(n===2)return 'مرساتان — هذا إطار.';if(n===3)return 'ثلاث مراسٍ — هذا روتين.';return 'أربع مراسٍ — هذه حكمة.';}
+function pickOpt(i){pickedOpt=ANCHOR_OPTIONS[i];renderBuildStep();}
+function pickTime(id){pickedTime=id;var nextEl=document.getElementById('time-next');if(nextEl)nextEl.style.display='block';renderBuildStep();}
+function saveAnchor(){
+  if(!pickedOpt||!pickedTime)return;
+  var ts=TIME_SLOTS.find(function(t){return t.id===pickedTime;});
+  var name=(pickedOpt.id==='custom'&&customText.trim())?customText.trim():pickedOpt.name;
+  anchors.push({id:pickedOpt.id==='custom'?'custom-'+Date.now():pickedOpt.id,ico:pickedOpt.ico,name:name,time:pickedTime,timeLabel:ts.name+' · '+ts.label,color:pickedOpt.color,c:pickedOpt.c});
+  save();pickedOpt=null;pickedTime=null;customText='';buildStep=3;renderBuildStep();
+}
+function addAnother(){pickedOpt=null;pickedTime=null;customText='';buildStep=1;renderBuildStep();}
+function finishBuild(){goTo('daily');document.getElementById('daily-btn').style.display='flex';}
+function startEdit(idx){editingIdx=idx;goTo('edit');renderEdit();}
+function cancelEdit(){goTo('build');buildStep=3;renderBuildStep();}
+function renderEdit(){
+  var a=anchors[editingIdx];var body=document.getElementById('edit-body');
+  body.innerHTML='<div class="fade">'
+    +'<div class="caption">تعديل مرساة</div>'
+    +'<h2 style="margin-bottom:20px">عدّل/ي<br>"'+a.name+'"</h2>'
+    +'<div class="card" style="margin-bottom:16px">'
+    +'<div style="font-size:.85rem;font-weight:700;color:var(--ink3);margin-bottom:10px">اسم المرساة</div>'
+    +'<input type="text" id="edit-name" value="'+a.name+'" style="margin-bottom:16px"/>'
+    +'<div style="font-size:.85rem;font-weight:700;color:var(--ink3);margin-bottom:10px">الوقت</div>'
+    +'<div class="time-row">'
+    +TIME_SLOTS.map(function(ts){
+        var isSel=a.time===ts.id;
+        return '<div class="time-chip'+(isSel?' sel" style="background:var(--teal);border-color:var(--teal);color:#fff"':'\"')+'" onclick="editTime(\''+ts.id+'\')">'
+          +ts.name+'<br><span style="font-weight:400;opacity:.7">'+ts.label+'</span></div>';
+      }).join('')+'</div></div>'
+    +'<div class="row" style="margin-top:8px">'
+    +'<button class="btn btn-ghost btn-sm" onclick="removeAnchor('+editingIdx+')">🗑️ احذف/ي</button>'
+    +'<button class="btn btn-teal btn-sm" onclick="saveEdit()">احفظ/ي &#8592;</button></div></div>';
+}
+function editTime(id){anchors[editingIdx].time=id;var ts=TIME_SLOTS.find(function(t){return t.id===id;});anchors[editingIdx].timeLabel=ts.name+' · '+ts.label;renderEdit();}
+function saveEdit(){var nameEl=document.getElementById('edit-name');if(nameEl&&nameEl.value.trim())anchors[editingIdx].name=nameEl.value.trim();save();cancelEdit();}
+function removeAnchor(idx){anchors.splice(idx,1);save();cancelEdit();}
+function renderDaily(){
+  var body=document.getElementById('daily-body');
+  var d=new Date();var dayName=DAYS_AR[d.getDay()];var dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+  var doneCount=anchors.filter(function(_,i){return todayDone[i];}).length;var total=anchors.length;var pct=total>0?Math.round((doneCount/total)*100):0;
+  var pillsHtml=anchors.map(function(a,i){
+    var done=!!todayDone[i];
+    return '<div class="anchor-pill">'
+      +'<div class="ap-ico">'+a.ico+'</div>'
+      +'<div style="flex:1"><div class="ap-name">'+a.name+'</div><div class="ap-time">'+a.timeLabel+'</div></div>'
+      +'<div class="ap-check'+(done?' done':'')+'" onclick="tickAnchor('+i+')">'+(done?'&#10003;':'')+'</div></div>';
+  }).join('');
+  body.innerHTML='<div class="fade">'
+    +'<div class="day-header">'
+    +'<div><div class="day-name">يوم '+dayName+'</div><div class="day-date">'+dateStr+'</div></div>'
+    +(streak>0?'<div class="streak">🔥 '+streak+' أيام متتالية</div>':'')+'</div>'
+    +'<div class="weekly-card" style="margin-bottom:20px">'
+    +'<div style="font-size:.8rem;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px">مرساتي لليوم</div>'
+    +pillsHtml
+    +'<div style="margin-top:14px">'
+    +'<div style="display:flex;justify-content:space-between;font-size:.88rem;color:rgba(255,255,255,.6);margin-bottom:6px"><span>مكتملة</span><span>'+doneCount+' / '+total+'</span></div>'
+    +'<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden"><div style="height:100%;border-radius:3px;background:rgba(255,255,255,.7);width:'+pct+'%;transition:width .5s"></div></div>'
+    +'</div></div>'
+    +(doneCount===total&&total>0?'<div class="card" style="text-align:center;margin-bottom:16px;border-color:var(--warm-m);background:var(--warm-l)">'
+      +'<div style="font-size:2.5rem;margin-bottom:8px" class="pop">🌟</div>'
+      +'<h3 style="margin-bottom:6px">أكملت/ي كل المراسٍ!</h3>'
+      +'<p style="font-size:1.02rem">هذا اليوم كان روتيناً. لديك قوة.</p></div>':'')
+    +'<div class="card" style="margin-bottom:16px;padding:16px;border-color:var(--pink-m);background:rgba(123,16,64,.05)">'
+    +'<div style="font-size:.85rem;font-weight:700;color:var(--pink);margin-bottom:8px">📖 قوة اليوم</div>'
+    +'<p style="font-size:1.08rem;line-height:1.85">'+getDailyStrength()+'</p></div>'
+    +'<div style="display:flex;gap:10px;margin-top:8px">'
+    +'<button class="btn btn-ghost btn-sm" onclick="buildStep=3;goTo(\'build\')">✏️ عدّل/ي المرساة</button>'
+    +'<button class="btn btn-teal btn-sm" onclick="shareCard()">📸 احفظ/ي البطاقة</button>'
+    +'</div></div>';
+}
+var STRENGTHS=['ساعة بساعة. هذا هو نجاح اليوم.','حتى فعل صغير واحد اليوم يساوي كثيراً.','كل مرساة حافظت عليها — انتصار هادئ.','الروتين ليس عادياً — إنه قوة.','الحفاظ على روتين في وقت كهذا — هذا صمود حقيقي.'];
+function getDailyStrength(){return STRENGTHS[new Date().getDate()%STRENGTHS.length];}
+function tickAnchor(i){
+  todayDone[i]=!todayDone[i];
+  var allDone=anchors.every(function(_,idx){return todayDone[idx];});
+  if(allDone){streak++;try{localStorage.setItem('itc-ar-streak',streak);}catch(e){}}
+  saveDone();renderDaily();
+}
+function shareCard(){
+  var text='🌟 روتين مرساتي — '+new Date().toLocaleDateString('ar')+'\n\n';
+  anchors.forEach(function(a,i){text+=(todayDone[i]?'✓ ':'○ ')+a.name+' · '+a.timeLabel+'\n';});
+  text+='\nالائتلاف الإسرائيلي للصدمات النفسية | *5486';
+  if(navigator.share){navigator.share({text:text}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){alert('تم النسخ');});}
+}
+if(anchors.length>0)document.getElementById('daily-btn').style.display='flex';
+</script>
+</body>
+</html>
